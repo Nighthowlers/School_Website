@@ -88,14 +88,8 @@ export default function Home() {
                 Frequently Asked Questions
               </h2>
             </div>
-            <div className="space-y-4 text-left">
-              {faqData.map((faq, idx) => (
-                <Accordion key={idx} title={faq.title}>
-                  <p className="font-sans text-xs sm:text-sm text-charcoal/80 leading-relaxed">
-                    {faq.content}
-                  </p>
-                </Accordion>
-              ))}
+            <div className="text-left">
+              <Accordion items={faqData} />
             </div>
           </div>
         </section>

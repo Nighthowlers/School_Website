@@ -168,23 +168,25 @@ export default function HeroSlider() {
             {/* Dynamic Step-specific Statistics */}
             <div className="grid grid-cols-2 gap-4 border-t border-white/10 pt-3 min-h-[50px]">
               <AnimatePresence mode="wait">
-                {currentStep.stats.map((stat, i) => (
-                  <motion.div
-                    key={`${activeIndex}-${i}`}
-                    initial={{ opacity: 0, y: 8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.25, delay: i * 0.05 }}
-                    className="space-y-0.5 text-left"
-                  >
-                    <div className="text-lg md:text-xl font-display font-extrabold text-gold-accent">
-                      {stat.value}
+                <motion.div
+                  key={activeIndex}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.25 }}
+                  className="col-span-2 grid grid-cols-2 gap-4"
+                >
+                  {currentStep.stats.map((stat, i) => (
+                    <div key={i} className="space-y-0.5 text-left">
+                      <div className="text-lg md:text-xl font-display font-extrabold text-gold-accent">
+                        {stat.value}
+                      </div>
+                      <div className="text-[10px] font-semibold text-white/50 uppercase tracking-widest">
+                        {stat.label}
+                      </div>
                     </div>
-                    <div className="text-[10px] font-semibold text-white/50 uppercase tracking-widest">
-                      {stat.label}
-                    </div>
-                  </motion.div>
-                ))}
+                  ))}
+                </motion.div>
               </AnimatePresence>
             </div>
 
